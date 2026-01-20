@@ -1,0 +1,8 @@
+runtime: python311
+
+env: standard
+
+entrypoint: python main.py
+
+env_variables:
+  PORT: "8000"

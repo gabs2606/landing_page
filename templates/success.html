@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parabéns! Seu Acesso Foi Confirmado</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, .headline {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .checkmark-animation {
+            animation: checkmark 0.8s ease-out forwards;
+        }
+        
+        @keyframes checkmark {
+            0% {
+                transform: scale(0) rotate(-45deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-gray-100">
+    <!-- Background Pattern -->
+    <div class="fixed inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/20 via-transparent to-cyan-900/20"></div>
+        <div class="absolute top-0 -left-1/2 w-full h-full bg-emerald-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 -right-1/2 w-full h-full bg-cyan-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Success Container -->
+    <div class="min-h-screen flex items-center justify-center px-4 py-20">
+        <div class="max-w-2xl w-full text-center">
+            <!-- Checkmark Animation -->
+            <div class="mb-8">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-emerald-500/20 border-2 border-emerald-500">
+                    <svg class="w-12 h-12 text-emerald-500 checkmark-animation" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Title -->
+            <h1 class="text-5xl sm:text-6xl font-bold mb-4 gradient-text">
+                Parabéns! 🎉
+            </h1>
+            
+            <!-- Message -->
+            <p class="text-2xl text-gray-300 mb-8 leading-relaxed">
+                Seu pagamento foi confirmado com sucesso!
+            </p>
+            
+            <!-- Info Card -->
+            <div class="glass-effect rounded-2xl p-8 sm:p-12 mb-8 border border-emerald-500/50">
+                <h2 class="text-2xl font-bold mb-6 text-emerald-400">
+                    Seus Próximos Passos
+                </h2>
+                
+                <div class="text-left space-y-4">
+                    <div class="flex gap-4 items-start">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-white mt-1">
+                            1
+                        </div>
+                        <div>
+                            <p class="font-semibold text-lg text-gray-200">Verifique seu email</p>
+                            <p class="text-gray-400">Procure um email de confirmação com o assunto "Acesso à Planilha Financeira". Não esqueça de verificar a pasta de spam.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 items-start">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-white mt-1">
+                            2
+                        </div>
+                        <div>
+                            <p class="font-semibold text-lg text-gray-200">Acesse seu portal</p>
+                            <p class="text-gray-400">Clique no link do email para acessar sua área de downloads com a planilha em Excel e Google Sheets.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 items-start">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-white mt-1">
+                            3
+                        </div>
+                        <div>
+                            <p class="font-semibold text-lg text-gray-200">Assista o tutorial</p>
+                            <p class="text-gray-400">Veja o vídeo de 10 minutos que explica passo a passo como usar a planilha e aproveitar ao máximo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 items-start">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-white mt-1">
+                            4
+                        </div>
+                        <div>
+                            <p class="font-semibold text-lg text-gray-200">Comece hoje</p>
+                            <p class="text-gray-400">Dedique 5 minutos de hoje para começar a registrar seus gastos. Consistência é a chave!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Support Info -->
+            <div class="glass-effect rounded-xl p-6 mb-8 border border-slate-700">
+                <p class="text-gray-300 mb-3">
+                    <span class="font-semibold">Não recebeu o email?</span>
+                </p>
+                <p class="text-gray-400 mb-4">
+                    Fale conosco! Responderemos em até 2 horas.
+                </p>
+                <a href="mailto:suporte@exemplo.com" class="inline-block px-6 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-lg transition-all">
+                    Contatar Suporte
+                </a>
+            </div>
+            
+            <!-- Back Button -->
+            <a href="/" class="text-emerald-400 hover:text-emerald-300 transition-all font-semibold">
+                ← Voltar para a página inicial
+            </a>
+        </div>
+    </div>
+</body>
+</html>

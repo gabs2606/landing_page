@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planilha de Controle Financeiro - Saiba do Vermelho em Menos de 5 Minutos</title>
+    <meta name="description" content="Planilha inteligente de controle financeiro com automação, relatórios e alertas. Saia do vermelho e tome o controle da sua liberdade financeira.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Google Fonts - Inter & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Mercado Pago JS -->
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, .headline {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-pulse {
+            animation: pulse-custom 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse-custom {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.85;
+            }
+        }
+        
+        .btn-glow {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.8);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 16px;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dark-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-gray-100 scroll-smooth" x-data="app()">
+    <!-- Background Pattern -->
+    <div class="fixed inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/20 via-transparent to-cyan-900/20"></div>
+        <div class="absolute top-0 -left-1/2 w-full h-full bg-emerald-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 -right-1/2 w-full h-full bg-cyan-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold">
+                    <span class="gradient-text">Finanças</span>
+                </div>
+                <button 
+                    @click="scrollToSection('checkout')"
+                    class="px-6 py-2 bg-emerald-500 text-white rounded-lg font-semibold hover:bg-emerald-600 transition-all">
+                    Começar Agora
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-4 py-20">
+        <div class="max-w-5xl mx-auto text-center">
+            <!-- Headline Principal -->
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight gradient-text text-glow">
+                Saia do Vermelho e Tome Controle da Sua Liberdade Financeira
+            </h1>
+            
+            <!-- Sub-headline -->
+            <p class="text-xl sm:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                Planilha inteligente de controle financeiro que funciona. 
+                <span class="text-emerald-400 font-semibold">Menos de 5 minutos por dia</span> para conhecer sua situação financeira, automatizar gastos e criar relatórios que realmente fazem sentido.
+            </p>
+            
+            <!-- CTA Principal -->
+            <div class="mb-12 flex flex-col sm:flex-row gap-4 justify-center">
+                <button 
+                    @click="scrollToSection('cta')"
+                    class="btn-pulse btn-glow px-8 sm:px-12 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg rounded-xl transition-all duration-300 transform hover:scale-105">
+                    🔥 Acesso Imediato agora
+                </button>
+                <button 
+                    @click="scrollToSection('video')"
+                    class="px-8 sm:px-12 py-4 bg-slate-800 hover:bg-slate-700 text-white font-bold text-lg rounded-xl border border-slate-700 transition-all">
+                    ▶️ Ver Demonstração
+                </button>
+            </div>
+            
+            <!-- Badge Social Proof -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center text-sm text-gray-400">
+                <div class="flex items-center gap-2">
+                    <span class="text-emerald-500 text-xl">⭐⭐⭐⭐⭐</span>
+                    <span>1.234 vendas realizado</span>
+                </div>
+                <div class="hidden sm:block w-px h-6 bg-slate-700"></div>
+                <div class="flex items-center gap-2">
+                    <span class="text-emerald-500 text-xl">✓</span>
+                    <span>7 dias de garantia 100%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Vídeo VSL -->
+    <section id="video" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-12 text-center">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 gradient-text">
+                    Veja Como Funciona em Apenas 90 Segundos
+                </h2>
+                <p class="text-xl text-gray-400">A demonstração real de como a planilha vai mudar sua vida financeira</p>
+            </div>
+            
+            <!-- Video Container -->
+            <div class="glass-effect rounded-2xl overflow-hidden shadow-2xl p-2">
+                <div class="video-container bg-slate-900 rounded-xl overflow-hidden">
+                    <!-- Substitua o link do vídeo pelo seu YouTube/Vimeo -->
+                    <iframe 
+                        src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=1&modestbranding=1" 
+                        allowfullscreen="" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- CTA Secundária após vídeo -->
+            <div class="mt-12 text-center">
+                <button 
+                    @click="scrollToSection('cta')"
+                    class="btn-glow px-10 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg rounded-xl transition-all duration-300 transform hover:scale-105">
+                    Quero meu acesso AGORA!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios Principais -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 gradient-text">
+                    Por Que Escolher Nossa Planilha
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Benefício 1 -->
+                <div class="card-hover glass-effect rounded-2xl p-8 border border-slate-700">
+                    <div class="text-5xl mb-4">📊</div>
+                    <h3 class="text-2xl font-bold mb-3 text-emerald-400">Relatórios Automáticos</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Gráficos inteligentes que mostram exatamente aonde está seu dinheiro. Saiba em segundos se está no caminho certo.
+                    </p>
+                </div>
+                
+                <!-- Benefício 2 -->
+                <div class="card-hover glass-effect rounded-2xl p-8 border border-slate-700">
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h3 class="text-2xl font-bold mb-3 text-cyan-400">Automação Total</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Categorização automática de gastos, cálculo de metas financeiras e alertas quando você está gastando demais.
+                    </p>
+                </div>
+                
+                <!-- Benefício 3 -->
+                <div class="card-hover glass-effect rounded-2xl p-8 border border-slate-700">
+                    <div class="text-5xl mb-4">🎯</div>
+                    <h3 class="text-2xl font-bold mb-3 text-emerald-400">Metas & Objetivos</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Defina suas metas financeiras e acompanhe o progresso em tempo real. Visualize sua liberdade financeira se aproximando.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Garantia -->
+    <section class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-effect rounded-2xl p-12 border border-emerald-500/50 text-center">
+                <div class="text-6xl mb-6">🛡️</div>
+                <h2 class="text-4xl font-bold mb-4 text-emerald-400">
+                    Garantia de 7 Dias 100%
+                </h2>
+                <p class="text-xl text-gray-300 mb-6 leading-relaxed">
+                    Se a planilha não superar suas expectativas nos primeiros 7 dias, devolveremos <span class="font-bold">100% do seu dinheiro</span>. 
+                    Sem perguntas. Sem complicações. Você só corre ganho.
+                </p>
+                <div class="flex justify-center gap-4 text-sm text-gray-400">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        Sem riscos
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        Seguro e confiável
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoniais -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 gradient-text">
+                    O Que Nossos Clientes Dizem
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="glass-effect rounded-2xl p-8 border border-slate-700">
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        "Consegui identificar onde estava jogando meu dinheiro fora. Cancelei 3 assinaturas desnecessárias e ja economizei R$ 500 esse mês!"
+                    </p>
+                    <p class="font-semibold text-emerald-400">João Pedro</p>
+                    <p class="text-sm text-gray-500">São Paulo, SP</p>
+                </div>
+                
+                <!-- Depoimento 2 -->
+                <div class="glass-effect rounded-2xl p-8 border border-slate-700">
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        "Finalmente consigo entender de verdade minha situação financeira. Os gráficos são incríveis e muito intuitivos."
+                    </p>
+                    <p class="font-semibold text-emerald-400">Marina Silva</p>
+                    <p class="text-sm text-gray-500">Rio de Janeiro, RJ</p>
+                </div>
+                
+                <!-- Depoimento 3 -->
+                <div class="glass-effect rounded-2xl p-8 border border-slate-700">
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        "Mudou completamente minha mentalidade com dinheiro. Consegui fazer minha primeira reserva de emergência em 2 meses."
+                    </p>
+                    <p class="font-semibold text-emerald-400">Carlos Oliveira</p>
+                    <p class="text-sm text-gray-500">Belo Horizonte, MG</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section id="cta" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="dark-gradient rounded-2xl p-12 sm:p-16 border border-emerald-500/50">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-6 text-center gradient-text">
+                    Comece Sua Transformação Financeira HOJE
+                </h2>
+                
+                <p class="text-xl text-gray-300 text-center mb-8 leading-relaxed">
+                    Você vai receber acesso imediato à planilha premium com tutorial completo via vídeo, templates prontos para usar e suporte via email.
+                </p>
+                
+                <!-- Preço -->
+                <div class="text-center mb-10">
+                    <div class="text-5xl font-bold text-white mb-2">
+                        R$ <span class="text-emerald-400">47</span>
+                    </div>
+                    <p class="text-gray-400 text-lg">
+                        Parcelado em <span class="font-semibold">2x sem juros</span> no cartão de crédito
+                    </p>
+                    <p class="text-gray-500 text-sm mt-2">
+                        OU pague com Pix e tenha 10% de desconto
+                    </p>
+                </div>
+                
+                <!-- Loading state -->
+                <div x-show="isLoading" class="text-center mb-6">
+                    <div class="inline-block">
+                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-500"></div>
+                    </div>
+                    <p class="text-gray-400 mt-2">Preparando seu checkout...</p>
+                </div>
+                
+                <!-- Botão de Compra -->
+                <button 
+                    @click="startCheckout()"
+                    :disabled="isLoading"
+                    x-show="!isLoading"
+                    class="w-full btn-pulse btn-glow py-4 bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-700 text-white font-bold text-xl rounded-xl transition-all duration-300 transform hover:scale-105 mb-6">
+                    💳 Garantir Meu Acesso Agora
+                </button>
+                
+                <!-- Segurança -->
+                <div class="text-center text-sm text-gray-400">
+                    <div class="flex items-center justify-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.293 9.293a1 1 0 011.414 0L10 12.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Pagamento seguro via Stripe</span>
+                    </div>
+                    <p class="text-gray-500">Aceita Cartão de Crédito, Débito e Pix</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 gradient-text">
+                    Perguntas Frequentes
+                </h2>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="glass-effect rounded-xl p-6 border border-slate-700 cursor-pointer" 
+                     @click="toggleFaq(0)"
+                     :class="{ 'border-emerald-500/50': openFaq === 0 }">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-emerald-400">
+                            Preciso ter conhecimento em finanças para usar?
+                        </h3>
+                        <span x-show="openFaq !== 0" class="text-2xl">+</span>
+                        <span x-show="openFaq === 0" class="text-2xl">−</span>
+                    </div>
+                    <p x-show="openFaq === 0" class="text-gray-400 mt-4">
+                        Não! A planilha é 100% intuitiva e vem com um tutorial em vídeo de 10 minutos que explica cada feature. Se você consegue usar WhatsApp, consegue usar nossa planilha.
+                    </p>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="glass-effect rounded-xl p-6 border border-slate-700 cursor-pointer"
+                     @click="toggleFaq(1)"
+                     :class="{ 'border-emerald-500/50': openFaq === 1 }">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-emerald-400">
+                            Funciona no Excel e no Google Sheets?
+                        </h3>
+                        <span x-show="openFaq !== 1" class="text-2xl">+</span>
+                        <span x-show="openFaq === 1" class="text-2xl">−</span>
+                    </div>
+                    <p x-show="openFaq === 1" class="text-gray-400 mt-4">
+                        Sim! Você recebe a planilha em ambas as versões. Recomendamos usar no Google Sheets para sincronizar automáticamente em todos seus dispositivos.
+                    </p>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="glass-effect rounded-xl p-6 border border-slate-700 cursor-pointer"
+                     @click="toggleFaq(2)"
+                     :class="{ 'border-emerald-500/50': openFaq === 2 }">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-emerald-400">
+                            Será que vai mudar minha vida?
+                        </h3>
+                        <span x-show="openFaq !== 2" class="text-2xl">+</span>
+                        <span x-show="openFaq === 2" class="text-2xl">−</span>
+                    </div>
+                    <p x-show="openFaq === 2" class="text-gray-400 mt-4">
+                        Vai sim! Mas com uma condição: você precisa dedicar 5 minutos por dia. A planilha é a ferramenta, mas o sucesso depende de você usar ela consistentemente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-12 px-4">
+        <div class="max-w-6xl mx-auto text-center text-gray-500">
+            <p class="mb-4">© 2025 Planilha de Controle Financeiro. Todos os direitos reservados.</p>
+            <p class="text-sm">
+                <a href="#" class="hover:text-emerald-400 transition">Privacidade</a> • 
+                <a href="#" class="hover:text-emerald-400 transition">Termos</a> • 
+                <a href="#" class="hover:text-emerald-400 transition">Contato</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function app() {
+            return {
+                isLoading: false,
+                openFaq: null,
+                
+                async startCheckout() {
+                    this.isLoading = true;
+                    try {
+                        const response = await fetch('/create-checkout-session', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                        });
+                        
+                        const session = await response.json();
+                        
+                        if (!response.ok) {
+                            throw new Error('Erro ao criar sessão de checkout');
+                        }
+                        
+                        // Redirecionar para checkout do Mercado Pago
+                        if (session.checkoutUrl) {
+                            window.location.href = session.checkoutUrl;
+                        } else {
+                            alert('Erro ao obter URL de checkout');
+                        }
+                    } catch (error) {
+                        console.error('Erro:', error);
+                        alert('Erro ao iniciar o checkout. Tente novamente.');
+                    } finally {
+                        this.isLoading = false;
+                    }
+                },
+                
+                scrollToSection(sectionId) {
+                    const element = document.getElementById(sectionId);
+                    if (element) {
+                        element.scrollIntoView({ behavior: 'smooth' });
+                    }
+                },
+                
+                toggleFaq(index) {
+                    this.openFaq = this.openFaq === index ? null : index;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
