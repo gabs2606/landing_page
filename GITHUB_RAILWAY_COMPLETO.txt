@@ -1,0 +1,220 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║          🚀 CONFIGURAR GITHUB E FAZER DEPLOY - PASSO A PASSO              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+✅ PASSO 1: JÁ FEITO (Seu Computador)
+════════════════════════════════════════════════════════════════════════════
+
+[✓] Git inicializado na pasta
+[✓] Primeiro commit feito com sucesso
+[✓] .env.example criado (para não expor chaves)
+[✓] Arquivos prontos para GitHub
+
+
+📝 PASSO 2: CRIAR REPOSITÓRIO NO GITHUB
+════════════════════════════════════════════════════════════════════════════
+
+1. Abra: https://github.com
+2. Faça login (ou crie conta em https://github.com/signup)
+3. Clique em "+" (canto superior direito)
+4. Selecione "New repository"
+5. Preencha:
+   
+   Repository name:  landing-page-financeira
+   Description:      Landing page de alta conversão com Mercado Pago
+   Public:           ✓ (para poder fazer deploy)
+   
+6. Clique em "Create repository"
+
+
+💻 PASSO 3: CONECTAR GITHUB NO SEU COMPUTADOR
+════════════════════════════════════════════════════════════════════════════
+
+Após criar, GitHub mostrará 3 linhas. Copie exatamente:
+
+1. Abra PowerShell
+2. Entre na pasta:
+   
+   cd "c:\Users\Lenovo\Desktop\projeto brendo"
+   
+3. Cole as 3 linhas que o GitHub mostrou:
+
+   git remote add origin https://github.com/SEU_USERNAME/landing-page-financeira.git
+   git branch -M main
+   git push -u origin main
+
+   (Substitua SEU_USERNAME pelo seu usuário do GitHub)
+
+4. GitHub pode pedir autenticação. Escolha:
+   
+   Opção A (Recomendado): Personal Access Token
+   - GitHub → Settings → Developer settings → Personal access tokens
+   - Generate new token
+   - Marca: repo
+   - Copia o token
+   - Cola no PowerShell como senha
+   
+   Opção B (Mais Fácil): GitHub CLI
+   - Instale: https://cli.github.com/
+   - Execute: gh auth login
+   - Escolha opções padrão
+   - Pronto!
+
+
+🎉 PASSO 4: VERIFICAR NO GITHUB
+════════════════════════════════════════════════════════════════════════════
+
+1. Abra seu repositório:
+   https://github.com/SEU_USERNAME/landing-page-financeira
+
+2. Você deve ver:
+   - main.py
+   - templates/
+   - requirements.txt
+   - E todos os outros arquivos
+
+3. Note que .env NÃO aparece (está em .gitignore) ✓
+
+
+🚀 PASSO 5: FAZER DEPLOY NO RAILWAY
+════════════════════════════════════════════════════════════════════════════
+
+1. Abra: https://railway.app
+2. Clique em "Create New Project"
+3. Selecione "Deploy from GitHub"
+4. Autorize Railway acessar seu GitHub
+5. Procure por "landing-page-financeira"
+6. Selecione
+7. Clique em "Deploy"
+
+Railway vai:
+  - Detectar que é Python
+  - Instalar requirements.txt
+  - Rodar main.py automaticamente
+  - Dar uma URL pública! 🎊
+
+
+⚙️ PASSO 6: CONFIGURAR VARIÁVEIS NO RAILWAY
+════════════════════════════════════════════════════════════════════════════
+
+1. No painel do Railway, clique em "Variables"
+2. Adicione:
+
+   MERCADO_PAGO_ACCESS_TOKEN = APP_USR-seu_token
+   APP_ENV = production
+   SUCCESS_URL = https://seu-url.railway.app/success
+   CANCEL_URL = https://seu-url.railway.app
+   NOTIFICATION_URL = https://seu-url.railway.app/webhook
+
+3. Clique em "Deploy"
+
+Sua URL será algo como:
+https://landing-page-financeira-production.up.railway.app
+
+
+🔄 PASSO 7: FAZER MUDANÇAS NO FUTURO
+════════════════════════════════════════════════════════════════════════════
+
+Sempre que fizer mudanças:
+
+1. No PowerShell:
+   
+   cd "c:\Users\Lenovo\Desktop\projeto brendo"
+   git add .
+   git commit -m "Descrição da mudança"
+   git push
+
+Ou use o script:
+   
+   push.bat
+
+2. Railway vai detectar automaticamente e fazer deploy novo! ✨
+
+
+📋 CHECKLIST FINAL
+════════════════════════════════════════════════════════════════════════════
+
+GITHUB
+  [ ] Criei conta GitHub (https://github.com/signup)
+  [ ] Criei repositório "landing-page-financeira"
+  [ ] Executei os 3 comandos git no PowerShell
+  [ ] Meu código apareceu em GitHub
+
+RAILWAY
+  [ ] Criei conta Railway (https://railway.app)
+  [ ] Conectei ao GitHub
+  [ ] Selecionei repositório
+  [ ] Fiz deploy
+  [ ] Recebi URL pública
+
+MERCADO PAGO
+  [ ] Tenho meu Access Token (APP_USR-...)
+  [ ] Adicionei no Railway como variável
+  [ ] Testei o checkout
+
+PRONTO
+  [ ] Site está online em: https://seu-url.railway.app
+  [ ] Checkout do Mercado Pago funciona
+  [ ] Pode trazer tráfego!
+
+
+🎯 COMANDOS RÁPIDOS
+════════════════════════════════════════════════════════════════════════════
+
+# Verificar status
+git status
+
+# Ver histórico de commits
+git log --oneline
+
+# Ver repositório remoto
+git remote -v
+
+# Desfazer último commit (não fez push ainda)
+git reset --soft HEAD~1
+
+# Ver diferenças
+git diff
+
+
+💡 DICAS IMPORTANTES
+════════════════════════════════════════════════════════════════════════════
+
+1. NUNCA commita .env (está em .gitignore, tudo bem)
+2. SEMPRE use mensagens claras no commit
+3. Faça commits frequentes (a cada mudança importante)
+4. Railway faz deploy automático a cada push
+5. Customize a URL depois com domínio próprio
+
+
+❓ PROBLEMAS COMUNS E SOLUÇÕES
+════════════════════════════════════════════════════════════════════════════
+
+PROBLEMA: "Permission denied (publickey)"
+SOLUÇÃO:  Use GitHub CLI (gh auth login) ou Personal Access Token
+
+PROBLEMA: "remote: Repository not found"
+SOLUÇÃO:  Verifique se copiu a URL correta do GitHub
+
+PROBLEMA: "fatal: 'origin' does not appear to be a 'git' repository"
+SOLUÇÃO:  Você deletou .git. Execute git init de novo
+
+PROBLEMA: Rail way não detecta Python
+SOLUÇÃO:  Confirme que requirements.txt está na raiz
+
+
+════════════════════════════════════════════════════════════════════════════
+
+Está pronto? Execute no PowerShell:
+
+  cd "c:\Users\Lenovo\Desktop\projeto brendo"
+  git remote -v
+
+Se mostrar a URL, tudo certo!
+
+Depois vai em GitHub e confirma que vê seus arquivos lá! 🎉
+
+════════════════════════════════════════════════════════════════════════════
